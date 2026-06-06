@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Methodology Figures</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink:     #0D1117;
+  --ink2:    #3A4455;
+  --ink3:    #6B7689;
+  --rule:    #C8CDD8;
+  --page:    #FFFFFF;
+  --off:     #F4F5F7;
+  --navy:    #1B2F5C;
+  --teal:    #0E5F6B;
+  --sage:    #2D5A3D;
+  --amber:   #7A4F0C;
+  --plum:    #4A2566;
+  --red:     #8B1F1F;
+  --n-light: #E8EDF5;
+  --t-light: #E3F0F2;
+  --s-light: #E6F0E9;
+  --a-light: #F5EDE0;
+  --p-light: #EDE8F5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #ECEEF2;
+  color: var(--ink);
+  padding: 48px 24px 64px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ── Page wrapper ─────────────────────────────────────────────── */
+.sheet {
+  background: var(--page);
+  max-width: 820px;
+  margin: 0 auto 40px;
+  border: 1px solid var(--rule);
+  box-shadow: 0 4px 24px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+}
+
+/* ── Figure header ────────────────────────────────────────────── */
+.fig-head {
+  border-bottom: 2px solid var(--navy);
+  padding: 22px 28px 16px;
+}
+.fig-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fig-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.fig-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.fig-subtitle {
+  font-size: 11.5px;
+  color: var(--ink3);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* ── Figure body ──────────────────────────────────────────────── */
+.fig-body { padding: 28px 28px 24px; }
+
+/* ── Figure caption ───────────────────────────────────────────── */
+.fig-caption {
+  border-top: 1px solid var(--rule);
+  padding: 12px 28px;
+  font-size: 11px;
+  color: var(--ink3);
+  background: var(--off);
+  line-height: 1.5;
+}
+.fig-caption b { color: var(--ink2); }
+
+/* ════════════════════════════════════════════════════════════════
+   FIGURE 1 — Chatbot Interaction Flow
+═══════════════════════════════════════════════════════════════ */
+
+.flow-wrap {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Left: actor labels */
+.flow-actors {
+  background: var(--off);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+.actor-header {
+  background: var(--navy);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  text-align: center;
+}
+.actor-cell {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--rule);
+  gap: 10px;
+}
+.actor-cell:last-child { border-bottom: none; }
+.actor-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.actor-icon.learner { background: var(--n-light); color: var(--navy); }
+.actor-icon.chatbot { background: var(--t-light); color: var(--teal); }
+.actor-icon.data    { background: var(--p-light); color: var(--plum); }
+.actor-meta { display: flex; flex-direction: column; }
+.actor-role {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 2px;
+}
+.actor-action {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.actor-detail {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Right: sequence */
+.flow-seq {
+  display: flex;
+  flex-direction: column;
+}
+.seq-header {
+  background: var(--teal);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  text-align: center;
+}
+.seq-step {
+  flex: 1;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.seq-step:last-child { border-bottom: none; }
+.seq-step.learner-step { background: #FAFBFD; }
+.seq-step.chatbot-step { background: var(--t-light); }
+.seq-step.unlock-step  { background: var(--s-light); }
+.seq-step.data-step    { background: var(--p-light); }
+
+.seq-num {
+  position: absolute;
+  top: 10px; right: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--rule);
+  letter-spacing: 0;
+}
+.seq-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.seq-step.learner-step .seq-label { color: var(--navy); }
+.seq-step.chatbot-step .seq-label { color: var(--teal); }
+.seq-step.unlock-step  .seq-label { color: var(--sage); }
+.seq-step.data-step    .seq-label { color: var(--plum); }
+
+.seq-content {
+  font-size: 12.5px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 3px;
+  font-style: italic;
+  line-height: 1.35;
+}
+.seq-note {
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* Connector between rows */
+.flow-connector-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  align-items: center;
+  border-bottom: 1px dashed var(--rule);
+  background: var(--page);
+}
+.conn-left {
+  border-right: 1px solid var(--rule);
+  height: 20px;
+  position: relative;
+}
+.conn-left::before {
+  content: '';
+  position: absolute;
+  left: 50%; top: 0;
+  width: 1px; height: 100%;
+  background: var(--rule);
+}
+.conn-right {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 20px;
+  gap: 6px;
+}
+.conn-arrow {
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1;
+}
+.conn-text {
+  font-size: 10px;
+  color: var(--ink3);
+  font-style: italic;
+}
+
+/* Key principle box */
+.principle-box {
+  margin-top: 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--amber);
+  border-radius: 3px;
+  padding: 12px 16px;
+  background: var(--a-light);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.principle-icon {
+  font-size: 18px;
+  line-height: 1;
+  margin-top: 1px;
+}
+.principle-heading {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 4px;
+}
+.principle-text {
+  font-size: 11.5px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+.principle-text em { color: var(--navy); font-style: normal; font-weight: 600; }
+
+/* ════════════════════════════════════════════════════════════════
+   FIGURE 2 — Research Design
+═══════════════════════════════════════════════════════════════ */
+
+.design-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Phase strip */
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+.phase-cell {
+  padding: 0;
+  background: var(--page);
+}
+.phase-head {
+  padding: 8px 12px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: white;
+  text-align: center;
+}
+.phase-head.p1 { background: var(--navy); }
+.phase-head.p2 { background: var(--teal); }
+.phase-head.p3 { background: var(--sage); }
+
+.phase-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.phase-num {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+.phase-cell:nth-child(1) .phase-num { color: var(--navy); }
+.phase-cell:nth-child(2) .phase-num { color: var(--teal); }
+.phase-cell:nth-child(3) .phase-num { color: var(--sage); }
+.phase-unit {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink2);
+}
+.phase-desc {
+  font-size: 10.5px;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* Funnel arrow */
+.funnel-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0 8px;
+  gap: 8px;
+  background: var(--page);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.funnel-line {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.funnel-text {
+  font-size: 10px;
+  color: var(--ink3);
+  font-style: italic;
+  white-space: nowrap;
+}
+.funnel-arr {
+  font-size: 16px;
+  color: var(--navy);
+  line-height: 1;
+}
+
+/* DCA band */
+.dca-band {
+  border: 1px solid var(--plum);
+  border-radius: 0;
+  background: var(--p-light);
+  padding: 14px 20px;
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+.dca-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dca-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--plum);
+}
+.dca-cite {
+  font-size: 10.5px;
+  color: var(--ink3);
+  font-style: italic;
+}
+.dca-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dca-stat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  background: var(--plum);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.dca-detail {
+  font-size: 11px;
+  color: var(--ink3);
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dca-detail span::before { content: '· '; }
+
+/* Analysis tier */
+.analysis-tier {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-top: none;
+  overflow: hidden;
+}
+.analysis-cell {
+  background: var(--a-light);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.analysis-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--amber);
+  letter-spacing: 0.6px;
+}
+.analysis-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.analysis-desc {
+  font-size: 10.5px;
+  color: var(--ink3);
+  line-height: 1.4;
+}
+
+/* RQ band */
+.rq-band {
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 0 0 4px 4px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  overflow: hidden;
+}
+.rq-divider { background: rgba(255,255,255,.2); }
+.rq-cell {
+  padding: 12px 20px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.rq-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,.55);
+  padding-top: 1px;
+  white-space: nowrap;
+  letter-spacing: 0.4px;
+}
+.rq-text {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.9);
+  line-height: 1.4;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   FIGURE 3 — Coding Framework
+═══════════════════════════════════════════════════════════════ */
+
+.coding-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Stage header */
+.coding-stage-head {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+.coding-stage-tag {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.coding-stage-tag.ind { background: var(--navy); }
+.coding-stage-tag.ded { background: var(--sage); }
+.coding-stage-tag .stage-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+.coding-stage-tag .stage-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+.coding-stage-info {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  background: var(--off);
+  border-left: 1px solid var(--rule);
+}
+.coding-stage-info.ind { background: var(--n-light); }
+.coding-stage-info.ded { background: var(--s-light); }
+.coding-stage-desc {
+  font-size: 11px;
+  color: var(--ink3);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Coding columns */
+.coding-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--rule);
+}
+.coding-col {
+  background: var(--page);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.coding-col.right { background: var(--off); }
+
+.col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.col-head-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.coding-col.left .col-head-title { color: var(--navy); }
+.coding-col.right .col-head-title { color: var(--teal); }
+
+.col-count {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 10px;
+  border-radius: 3px;
+}
+.coding-col.left .col-count {
+  color: var(--navy);
+  background: var(--n-light);
+}
+.coding-col.right .col-count {
+  color: var(--teal);
+  background: var(--t-light);
+}
+
+.col-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.col-item {
+  font-size: 11.5px;
+  color: var(--ink2);
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.4;
+}
+.col-item::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--rule);
+  font-size: 11px;
+}
+.col-item.special {
+  color: var(--amber);
+  font-style: italic;
+}
+.col-item.special::before {
+  content: '★';
+  color: var(--amber);
+  font-size: 9px;
+  top: 2px;
+}
+
+/* Transition arrow */
+.coding-transition {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--page);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.trans-left {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.trans-badge {
+  padding: 8px 20px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  margin: 8px 16px;
+  font-size: 10.5px;
+  color: var(--ink3);
+  font-style: italic;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.trans-badge b { color: var(--ink2); font-style: normal; }
+.trans-right {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* Bottom stats bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  background: var(--rule);
+  border-top: 1px solid var(--rule);
+}
+.stat-cell {
+  background: var(--navy);
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat-cell:nth-child(2) { background: #24395E; }
+.stat-cell:nth-child(3) { background: #293F69; }
+.stat-cell:nth-child(4) { background: #1B3257; }
+
+.stat-value {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,.6);
+  line-height: 1.3;
+}
+.stat-note {
+  font-size: 9px;
+  color: rgba(255,255,255,.4);
+  font-style: italic;
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .sheet { box-shadow: none; margin-bottom: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FIGURE 1 — Chatbot Interaction Flow
+══════════════════════════════════════════════════════════════ -->
+<div class="sheet">
+  <div class="fig-head">
+    <div class="fig-eyebrow">Figure 1 &nbsp;·&nbsp; Section 3.3</div>
+    <div class="fig-title">The Skopos-Based Chatbot: Withholding Interaction Design</div>
+    <div class="fig-subtitle">How Nord's (1997) translation brief is operationalized as a machine-enforced pre-translation requirement</div>
+  </div>
+
+  <div class="fig-body">
+    <div class="flow-wrap">
+
+      <!-- Actor labels -->
+      <div class="flow-actors">
+        <div class="actor-header">Actor</div>
+
+        <div class="actor-cell">
+          <div class="actor-icon learner">👤</div>
+          <div class="actor-meta">
+            <span class="actor-role">Learner → Chatbot</span>
+            <span class="actor-action">Upload source text</span>
+            <span class="actor-detail">English IT text submitted for translation</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon chatbot">🤖</div>
+          <div class="actor-meta">
+            <span class="actor-role">Chatbot → Learner</span>
+            <span class="actor-action">Withhold · Prompt 1</span>
+            <span class="actor-detail">Purpose specification required</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon learner">👤</div>
+          <div class="actor-meta">
+            <span class="actor-role">Learner → Chatbot</span>
+            <span class="actor-action">Specify purpose</span>
+            <span class="actor-detail">Communicative function articulated</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon chatbot">🤖</div>
+          <div class="actor-meta">
+            <span class="actor-role">Chatbot → Learner</span>
+            <span class="actor-action">Withhold · Prompt 2</span>
+            <span class="actor-detail">Audience specification required</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon learner">👤</div>
+          <div class="actor-meta">
+            <span class="actor-role">Learner → Chatbot</span>
+            <span class="actor-action">Specify audience</span>
+            <span class="actor-detail">Target reader profile articulated</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon chatbot" style="background:var(--s-light);color:var(--sage)">✓</div>
+          <div class="actor-meta">
+            <span class="actor-role">Chatbot → Learner</span>
+            <span class="actor-action">Assistance unlocked</span>
+            <span class="actor-detail">Skopos-anchored guidance provided</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon learner">👤</div>
+          <div class="actor-meta">
+            <span class="actor-role">Learner</span>
+            <span class="actor-action">Produces translation</span>
+            <span class="actor-detail">EN→VN IT text completed</span>
+          </div>
+        </div>
+
+        <div class="actor-cell">
+          <div class="actor-icon data">📝</div>
+          <div class="actor-meta">
+            <span class="actor-role">Data collection · ≤48h</span>
+            <span class="actor-action">Reflective journal</span>
+            <span class="actor-detail">11 prompts → research corpus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sequence messages -->
+      <div class="flow-seq">
+        <div class="seq-header">Interaction Sequence</div>
+
+        <div class="seq-step learner-step">
+          <span class="seq-num">01</span>
+          <span class="seq-label">Input</span>
+          <span class="seq-content">[IT source text submitted]</span>
+          <span class="seq-note">Authentic English IT text; 7 tasks across 8 weeks</span>
+        </div>
+
+        <div class="seq-step chatbot-step">
+          <span class="seq-num">02</span>
+          <span class="seq-label">Gate A — Communicative Purpose</span>
+          <span class="seq-content">"What is the communicative purpose of this text?"</span>
+          <span class="seq-note">Translation assistance withheld until purpose is stated</span>
+        </div>
+
+        <div class="seq-step learner-step">
+          <span class="seq-num">03</span>
+          <span class="seq-label">Response</span>
+          <span class="seq-content">[Purpose + intended text function articulated]</span>
+          <span class="seq-note">e.g., "to explain AI to general readers"</span>
+        </div>
+
+        <div class="seq-step chatbot-step">
+          <span class="seq-num">04</span>
+          <span class="seq-label">Gate B — Target Audience</span>
+          <span class="seq-content">"Who is the target reader? What is their IT literacy?"</span>
+          <span class="seq-note">Translation assistance withheld until audience is specified</span>
+        </div>
+
+        <div class="seq-step learner-step">
+          <span class="seq-num">05</span>
+          <span class="seq-label">Response</span>
+          <span class="seq-content">[Reader profile + domain familiarity specified]</span>
+          <span class="seq-note">e.g., "general Vietnamese reader, non-specialist"</span>
+        </div>
+
+        <div class="seq-step unlock-step">
+          <span class="seq-num">06</span>
+          <span class="seq-label">Gates cleared — Guidance provided</span>
+          <span class="seq-content">[Skopos-anchored translation assistance delivered]</span>
+          <span class="seq-note">Guidance calibrated to stated purpose and audience profile</span>
+        </div>
+
+        <div class="seq-step learner-step">
+          <span class="seq-num">07</span>
+          <span class="seq-label">Output</span>
+          <span class="seq-content">[Vietnamese translation produced]</span>
+          <span class="seq-note">English–Vietnamese IT translation completed</span>
+        </div>
+
+        <div class="seq-step data-step">
+          <span class="seq-num">08</span>
+          <span class="seq-label">Data — Reflective Journal</span>
+          <span class="seq-content">[11-prompt journal submitted within 48 hours]</span>
+          <span class="seq-note">Skopos rationale · technique decisions · self-evaluation → research data</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="principle-box">
+      <div class="principle-icon">🔒</div>
+      <div>
+        <div class="principle-heading">Withholding Principle</div>
+        <div class="principle-text">
+          Translation assistance is <em>conditional</em> on prior skopos specification (Gates A and B).
+          Learners cannot proceed without articulating communicative purpose and target audience —
+          making functional justification <em>structurally obligatory</em> in every chatbot interaction.
+          This operationalizes Nord's (1997) translation brief as a machine-enforced pre-translation rule.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fig-caption">
+    <b>Figure 1.</b> The Skopos-based chatbot: Withholding interaction design. The chatbot conditions
+    translation assistance on the sequential fulfilment of two communicative specification gates (purpose and audience),
+    operationalizing Nord's (1997) translation brief as an embedded AI interaction rule.
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     FIGURE 2 — Research Design
+══════════════════════════════════════════════════════════════ -->
+<div class="sheet">
+  <div class="fig-head">
+    <div class="fig-eyebrow">Figure 2 &nbsp;·&nbsp; Section 3.1</div>
+    <div class="fig-title">Research Design Overview</div>
+    <div class="fig-subtitle">Participants, instrument, data collection, analysis layers, and research questions</div>
+  </div>
+
+  <div class="fig-body">
+    <div class="design-flow">
+
+      <!-- Phase strip -->
+      <div class="phase-strip">
+        <div class="phase-cell">
+          <div class="phase-head p1">Phase 1 — Context</div>
+          <div class="phase-body">
+            <div class="phase-num">20</div>
+            <div class="phase-unit">Participants</div>
+            <div class="phase-desc">3rd-year Vietnamese EFL undergraduates<br>B2–C1 English · 2+ prior translation courses</div>
+          </div>
+        </div>
+        <div class="phase-cell">
+          <div class="phase-head p2">Phase 2 — Instrument</div>
+          <div class="phase-body">
+            <div class="phase-num">7</div>
+            <div class="phase-unit">IT Translation Tasks</div>
+            <div class="phase-desc">Authentic EN source texts · 8 weeks<br>Custom Skopos-based chatbot<br>Sole AI resource permitted</div>
+          </div>
+        </div>
+        <div class="phase-cell">
+          <div class="phase-head p3">Phase 3 — Data</div>
+          <div class="phase-body">
+            <div class="phase-num">140</div>
+            <div class="phase-unit">Reflective Journals</div>
+            <div class="phase-desc">20 participants × 7 tasks<br>11 prompts per journal<br>Submitted within 48 hours</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="funnel-arrow" style="border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:8px 20px;">
+        <div class="funnel-line"></div>
+        <span class="funnel-arr">↓</span>
+        <span class="funnel-text">Segmented into extract-level units · multi-code occurrence counting</span>
+        <span class="funnel-arr">↓</span>
+        <div class="funnel-line"></div>
+      </div>
+
+      <!-- DCA band -->
+      <div class="dca-band" style="border-radius:0;border-top:none;border-bottom:none;">
+        <div class="dca-top">
+          <div>
+            <div class="dca-title">Directed Content Analysis &nbsp;<span class="dca-cite">(Hsieh &amp; Shannon, 2005)</span></div>
+            <div class="dca-detail" style="margin-top:4px;">
+              <span>2,591 coded extracts</span>
+              <span>3,227 technique occurrences · 17 codes</span>
+              <span>4,771 reason occurrences · 14 codes</span>
+            </div>
+          </div>
+          <div class="dca-stats">
+            <div class="dca-stat">κ = 0.8276 techniques</div>
+            <div class="dca-stat">κ = 0.8516 reasons</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrow -->
+      <div class="funnel-arrow" style="border-left:1px solid var(--rule);border-right:1px solid var(--rule);padding:8px 20px;">
+        <div class="funnel-line"></div>
+        <span class="funnel-arr">↓</span>
+        <span class="funnel-text">Three complementary analytical procedures</span>
+        <span class="funnel-arr">↓</span>
+        <div class="funnel-line"></div>
+      </div>
+
+      <!-- Analysis tier -->
+      <div class="analysis-tier">
+        <div class="analysis-cell">
+          <div class="analysis-num">PROCEDURE 01</div>
+          <div class="analysis-name">Frequency Analysis</div>
+          <div class="analysis-desc">Distribution of technique and reason codes at individual and second-level group layers · Occurrence-based counting</div>
+        </div>
+        <div class="analysis-cell">
+          <div class="analysis-num">PROCEDURE 02</div>
+          <div class="analysis-name">Co-occurrence Analysis</div>
+          <div class="analysis-desc">Technique × reason pairings within the same coded extract · Tests strategic vs procedural selection distinction</div>
+        </div>
+        <div class="analysis-cell">
+          <div class="analysis-num">PROCEDURE 03</div>
+          <div class="analysis-name">Shannon Diversity</div>
+          <div class="analysis-desc">H = −Σpᵢ ln(pᵢ) normalized · Captures repertoire richness <em>and</em> evenness simultaneously · Corpus / participant / journal levels</div>
+        </div>
+      </div>
+
+      <!-- RQ band -->
+      <div class="rq-band">
+        <div class="rq-cell">
+          <span class="rq-tag">RQ 1 →</span>
+          <span class="rq-text">What translation techniques do EFL learners employ when translating IT texts with the Skopos-based chatbot?</span>
+        </div>
+        <div class="rq-divider"></div>
+        <div class="rq-cell">
+          <span class="rq-tag">RQ 2 →</span>
+          <span class="rq-text">What functional reasons motivate learners' technique selections in chatbot-mediated IT translation?</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="fig-caption">
+    <b>Figure 2.</b> Research design overview. The three-phase design proceeds from participant recruitment and task administration
+    through data collection to directed content analysis and three analytical procedures addressing the two research questions.
+    Inter-rater reliability values (κ) indicate almost perfect agreement (Landis &amp; Koch, 1977).
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     FIGURE 3 — Coding Framework
+══════════════════════════════════════════════════════════════ -->
+<div class="sheet">
+  <div class="fig-head">
+    <div class="fig-eyebrow">Figure 3 &nbsp;·&nbsp; Section 3.6</div>
+    <div class="fig-title">Two-Stage Coding Framework Development</div>
+    <div class="fig-subtitle">Inductive generation followed by deductive consolidation against Molina &amp; Hurtado Albir (2002) and Nord (1997)</div>
+  </div>
+
+  <div class="fig-body">
+    <div class="coding-wrap">
+
+      <!-- Stage 1 header -->
+      <div class="coding-stage-head">
+        <div class="coding-stage-tag ind">
+          <span class="stage-label">Stage</span>
+          <span class="stage-name">01 · Inductive</span>
+        </div>
+        <div class="coding-stage-info ind">
+          <span class="coding-stage-desc">15% stratified sample (~420 extracts · all 20 participants × all 7 tasks) · No theoretical alignment applied at this stage</span>
+        </div>
+      </div>
+
+      <!-- Stage 1 columns -->
+      <div class="coding-cols">
+        <div class="coding-col left">
+          <div class="col-head">
+            <span class="col-head-title">Technique Labels Generated</span>
+            <span class="col-count">30+</span>
+          </div>
+          <div class="col-items">
+            <div class="col-item">"keeps English technical term as-is"</div>
+            <div class="col-item">"explains concept in Vietnamese"</div>
+            <div class="col-item">"restructures sentence for VN grammar"</div>
+            <div class="col-item">"adds explanatory phrase for clarity"</div>
+            <div class="col-item">"simplifies phrasing for general reader"</div>
+            <div class="col-item special">"rejects word-for-word option" → evaluative marker</div>
+          </div>
+        </div>
+        <div class="coding-col right">
+          <div class="col-head">
+            <span class="col-head-title">Reason Labels Generated</span>
+            <span class="col-count">20+</span>
+          </div>
+          <div class="col-items">
+            <div class="col-item">"reader won't understand this term"</div>
+            <div class="col-item">"clearer this way for the audience"</div>
+            <div class="col-item">"professional IT term required here"</div>
+            <div class="col-item">"sounds natural in Vietnamese"</div>
+            <div class="col-item">"preserves technical accuracy"</div>
+            <div class="col-item special">"matches target audience level" → skopos marker</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transition -->
+      <div class="coding-transition">
+        <div class="trans-left"></div>
+        <div class="trans-badge">
+          Theoretical alignment applied:
+          <b>Molina &amp; Hurtado Albir (2002)</b> technique taxonomy ·
+          <b>Nord (1997)</b> five skopos dimensions ·
+          Two-coder consensus guided by <b>Patton (1990)</b>
+        </div>
+        <div class="trans-right"></div>
+      </div>
+
+      <!-- Stage 2 header -->
+      <div class="coding-stage-head" style="border-top:1px solid var(--rule)">
+        <div class="coding-stage-tag ded">
+          <span class="stage-label">Stage</span>
+          <span class="stage-name">02 · Deductive</span>
+        </div>
+        <div class="coding-stage-info ded">
+          <span class="coding-stage-desc">30+ provisional labels consolidated to 17 technique codes · 20+ provisional labels consolidated to 14 reason codes · 5 second-level groups each</span>
+        </div>
+      </div>
+
+      <!-- Stage 2 columns -->
+      <div class="coding-cols">
+        <div class="coding-col left">
+          <div class="col-head">
+            <span class="col-head-title">17 Technique Codes · 5 Groups</span>
+            <span class="col-count">17</span>
+          </div>
+          <div class="col-items">
+            <div class="col-item">Terminological / direct transfer</div>
+            <div class="col-item">Semantic-pragmatic reformulation</div>
+            <div class="col-item">Structural / stylistic adjustment</div>
+            <div class="col-item">Expansion / reduction management</div>
+            <div class="col-item special">Literal Translation Rejected — IT-specific metacognitive stance marker</div>
+          </div>
+        </div>
+        <div class="coding-col right">
+          <div class="col-head">
+            <span class="col-head-title">14 Reason Codes · 5 Groups</span>
+            <span class="col-count">14</span>
+          </div>
+          <div class="col-items">
+            <div class="col-item">Clarity / readability / accessibility</div>
+            <div class="col-item">Accuracy / terminology</div>
+            <div class="col-item special">Audience / Skopos — direct chatbot parameter operationalization</div>
+            <div class="col-item">Naturalness / Vietnamese discourse norms</div>
+            <div class="col-item">Tone / genre consistency</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <div class="stat-cell">
+          <div class="stat-value">2,591</div>
+          <div class="stat-label">Coded extracts</div>
+          <div class="stat-note">full dataset</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value">3,227</div>
+          <div class="stat-label">Technique occurrences</div>
+          <div class="stat-note">M = 1.245 per extract</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value">4,771</div>
+          <div class="stat-label">Reason occurrences</div>
+          <div class="stat-note">M = 1.841 per extract</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value">κ .83–.85</div>
+          <div class="stat-label">Inter-rater reliability</div>
+          <div class="stat-note">almost perfect (Landis &amp; Koch, 1977)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="fig-caption">
+    <b>Figure 3.</b> Two-stage coding framework development. The inductive pass (Stage 1) generated provisional labels
+    from 15% of the dataset before any theoretical alignment was applied, evidencing that the framework was data-driven
+    rather than retroactively imposed. Stage 2 consolidation against Molina and Hurtado Albir (2002) and Nord (1997)
+    yielded the final codebook of 17 technique codes and 14 reason codes.
+  </div>
+</div>
+
+</body>
+</html>
